@@ -59,4 +59,11 @@ camRate22_24 <- camPercent(
 )
 camRate22_24
 
-camRate22_24[-1, 2] - camRate15_17[, 2]
+percentPointChanges <- camRate22_24 %>%
+  left_join(camRate15_17, by = join_by(type), suffix = c('.22_24', '.15_17'))
+
+percentPointChanges <- camRate22_24[, 2] - camRate15_17[, 2]
+
+percentPointChanges$type <- camRate22_24$type
+percentPointChanges <- percentPointChanges %>% select(type, averageBodCamUsage)
+percentPointChanges
